@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vídeo Incrível - Você precisa ver isso!</title>
+    <meta property="og:title" content="Vídeo Incrível - Você precisa ver isso!">
+    <meta property="og:description" content="Este vídeo está bombando! Clique para assistir agora.">
+    <meta property="og:image" content="https://via.placeholder.com/1200x630/ff0000/ffffff?text=VIDEO">
+    <meta property="og:type" content="video.other">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>▶️</text></svg>">
+</head>
+<body>
+    <div class="container">
+        <div class="video-wrapper">
+            <div id="loading" class="loading">
+                <div class="spinner"></div>
+                <p>Carregando vídeo...</p>
+            </div>
+
+            <div id="video-player" class="video-player" style="display: none;">
+                <div class="video-thumbnail">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'%3E%3Crect fill='%23000' width='1280' height='720'/%3E%3Ctext x='50%25' y='50%25' fill='%23fff' font-size='48' text-anchor='middle' dy='.3em'%3EVídeo Exclusivo%3C/text%3E%3C/svg%3E" alt="Video">
+                    <div class="play-button" onclick="requestLocation()">
+                        <svg viewBox="0 0 24 24" fill="white">
+                            <path d="M8 5v14l11-7z"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="video-info">
+                    <h1>Vídeo Exclusivo - Conteúdo Incrível!</h1>
+                    <div class="video-stats">
+                        <span>👁️ 1.2M visualizações</span>
+                        <span>👍 95K</span>
+                        <span>📅 Há 2 dias</span>
+                    </div>
+                    <div class="video-description">
+                        <p>Este é um vídeo que você não pode perder! Clique no botão play para assistir agora.</p>
+                        <p class="warning">⚠️ Para assistir, precisamos verificar sua localização para garantir que o conteúdo está disponível na sua região.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="permission-modal" class="modal" style="display: none;">
+                <div class="modal-content">
+                    <div class="modal-icon">🌍</div>
+                    <h2>Verificação de Região</h2>
+                    <p>Para reproduzir este vídeo, precisamos verificar se ele está disponível na sua região.</p>
+                    <p class="small-text">Clique em "Permitir" quando o navegador solicitar sua localização.</p>
+                    <div class="modal-buttons">
+                        <button class="btn-primary" onclick="getLocation()">Continuar</button>
+                        <button class="btn-secondary" onclick="closeModal()">Cancelar</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="success-message" class="success-message" style="display: none;">
+                <div class="success-content">
+                    <div class="checkmark">✓</div>
+                    <h2>Localização verificada com sucesso!</h2>
+                    <p>Preparando o vídeo para reprodução...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Rastreamento de Localizações</title>
+    <link rel="stylesheet" href="dashboard-styles.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <header class="dashboard-header">
+            <h1>🎯 Dashboard de Rastreamento</h1>
+            <button class="refresh-btn" onclick="loadData()">🔄 Atualizar</button>
+        </header>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">👥</div>
+                <div class="stat-content">
+                    <div class="stat-value" id="total-visits">0</div>
+                    <div class="stat-label">Total de Visitas</div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">📍</div>
+                <div class="stat-content">
+                    <div class="stat-value" id="with-geo">0</div>
+                    <div class="stat-label">Com Geolocalização</div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">🌐</div>
+                <div class="stat-content">
+                    <div class="stat-value" id="unique-ips">0</div>
+                    <div class="stat-label">IPs Únicos</div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">🌍</div>
+                <div class="stat-content">
+                    <div class="stat-value" id="countries">0</div>
+                    <div class="stat-label">Países</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="map-section">
+            <h2>📍 Mapa de Localizações</h2>
+            <div id="map" class="map-container"></div>
+        </div>
+
+        <div class="data-section">
+            <h2>📊 Dados Capturados</h2>
+            <div class="filter-section">
+                <input type="text" id="search-input" placeholder="🔍 Buscar por IP, país, cidade..." onkeyup="filterData()">
+                <select id="filter-select" onchange="filterData()">
+                    <option value="all">Todos os registros</option>
+                    <option value="with-geo">Com geolocalização</option>
+                    <option value="without-geo">Sem geolocalização</option>
+                </select>
+            </div>
+            <div id="data-list" class="data-list"></div>
+        </div>
+    </div>
+
+    <script src="dashboard-script.js"></script>
+</body>
+</html>
